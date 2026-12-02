@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /receptie
+Disallow: /p/
+Disallow: /api/
+
+Sitemap: https://piuarfil.ro/sitemap.xml
