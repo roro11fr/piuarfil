@@ -15,3 +15,13 @@ window.api = async (path) => {
   if (path.startsWith("/api/public/doctors")) return { doctors: PF_DOCTORS, phone: "0752 192 733" };
   throw new Error("Indisponibil în varianta de prezentare");
 };
+
+/* Politica de confidențialitate pentru site-ul de prezentare (fără formulare, fără cookie-uri) */
+window.showPrivacy = function(phone){openModal(`<h3>Politica de confidențialitate</h3>
+  <div style="display:grid;gap:.7rem;font-size:.93rem">
+  <p><b>Pe scurt.</b> Site-ul acesta nu îți cere date personale, nu folosește cookie-uri și nu te urmărește pentru reclame.</p>
+  <p><b>Cine răspunde.</b> Piuarfil Clinică Medicală, Calea Națională 79, Dumbrăveni, jud. Suceava.</p>
+  <p><b>Ce se întâmplă tehnic când vizitezi site-ul.</b> Serverul care găzduiește site-ul înregistrează automat date tehnice (adresa IP, tipul browserului), pentru funcționare și securitate. Fonturile se încarcă de la Google Fonts.</p>
+  <p><b>Programările.</b> Când suni la recepție sau te programezi online, datele tale sunt folosite doar pentru programare și pentru actul medical, de clinică și de sistemul ei de programări.</p>
+  <p><b>Drepturile tale.</b> Pentru acces, corectare sau ștergere a datelor, sună la recepție: ${esc(phone||"0752 192 733")}. Poți face plângere la ANSPDCP (dataprotection.ro).</p></div>
+  <div style="display:flex;justify-content:flex-end"><button class="btn btn-dark" data-close>Am înțeles</button></div>`)};
