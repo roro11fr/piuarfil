@@ -2,49 +2,224 @@
 <html lang="ro">
 <head>
 <meta charset="utf-8">
-<base href="/2/">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Panou · Piuarfil</title>
+<base href="/3/">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Piuarfil, clinică medicală de familie în Dumbrăveni. Nouă medici, șapte specialități. Programează-te online, iar recepția te confirmă personal.">
-<meta property="og:title" content="Piuarfil Clinică Medicală · Programări online">
-<meta property="og:description" content="Alege medicul și ora online. Recepția te confirmă personal.">
-<meta name="theme-color" content="#11304D">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 56'%3E%3Cpath d='M32 6c9 6 11 20 0 30C21 26 23 12 32 6z' fill='%23C8B4A6'/%3E%3Cpath d='M8 26c10-5 23 0 26 14C20 44 10 37 8 26z' fill='%23A98E80'/%3E%3Cpath d='M56 26c-10-5-23 0-26 14 14 4 24-3 26-14z' fill='%23D9C2A8'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piuarfil · Bento</title>
+<meta name="description" content="Piuarfil, clinică medicală de familie în Dumbrăveni. Programează-te online.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="booking.css">
 <style>
-#reception{display:block!important;min-height:100vh}
-.linkbtn{border:0;background:none;color:var(--blue);font-weight:600;cursor:pointer;padding:0}
-.offrow{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.5rem 0;border-bottom:1px solid var(--line)}
-.rx-actions a.btn{text-decoration:none}
-@media (max-width:760px){.stats{grid-template-columns:1fr 1fr!important}}
-@media (max-width:600px){#who{display:none}}
+:root{
+  /* Blocuri mari de culoare din brand: bleumarinul uniformelor, petala bej-rozalie din logo, albastrul cardurilor lor.
+     Grilă bento; obiectele 3D sunt singurul element jucăuș. */
+  --page:#F3EEEA;
+  --navy:#102A43;
+  --petal:#E6CFC2;
+  --sky:#BCD6F4;
+  --blue:#2A6496;
+  --ink:#102A43;
+  --muted:#5B6878;
+  --display:"Unbounded","Segoe UI",system-ui,sans-serif;
+  --body:"Manrope","Segoe UI",system-ui,sans-serif;
+  --r:28px;
+  --bk-bg:#FFFFFF;--bk-side:var(--navy);--bk-side-text:#fff;--bk-text:var(--ink);--bk-muted:var(--muted);--bk-line:#E2DAD3;--bk-field:#FAF7F4;
+  --bk-accent:var(--navy);--bk-accent-ink:#fff;--bk-radius:var(--r);--bk-font-d:var(--display);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--page);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;letter-spacing:-.03em;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:2.5px solid var(--blue);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(12px,2.5vw,28px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;border-radius:999px;padding:.9rem 1.5rem;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--navy);color:#fff}
+.btn-gold:hover{background:#1B3D60}
+.btn-ghost{background:transparent;border:2px solid var(--navy);color:var(--navy)}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-light{background:#fff;color:var(--navy)}
+.btn-sm{padding:.55rem 1rem;font-size:.88rem}
+.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none}
+.link{color:var(--blue);font-weight:700}
+
+header.top{position:sticky;top:0;z-index:40;padding:10px 0;background:rgba(243,238,234,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:#fff;border-radius:999px;padding:.55rem .6rem .55rem 1.2rem}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.brand svg{width:34px;height:30px}
+.brand b{font-family:var(--display);font-weight:600;font-size:1rem;letter-spacing:.02em}
+.nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-weight:600;color:var(--muted)}
+.nav ul a:hover{color:var(--ink)}
+@media (max-width:900px){.nav ul{display:none}}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;padding:14px 0 0}
+.tile{border-radius:var(--r);padding:clamp(20px,2.6vw,36px);position:relative;overflow:hidden}
+.t-hero{grid-column:span 7;grid-row:span 2;background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:2rem;min-height:560px}
+.t-hero h1{font-size:clamp(2.3rem,4.6vw,4.4rem)}
+.t-hero p{color:#C7D4E2;font-size:1.12rem;max-width:40ch;margin-top:1.2rem}
+.t-hero .cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+.t-hero .tag{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.1);border-radius:999px;padding:.4rem .9rem;font-weight:600;font-size:.9rem;align-self:flex-start}
+.t-hero .tag i{width:8px;height:8px;border-radius:50%;background:#7EE2A8;box-shadow:0 0 0 4px rgba(126,226,168,.25)}
+.t-3d{grid-column:span 5;background:var(--sky);min-height:360px;padding:0;cursor:grab}
+.t-3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.t-3d .cap{position:absolute;left:22px;bottom:18px;font-weight:700;font-size:.9rem;color:var(--navy);background:rgba(255,255,255,.7);padding:.35rem .8rem;border-radius:999px}
+.t-team{grid-column:span 2;background:var(--petal)}
+.t-next{grid-column:span 3;background:#fff}
+.t-team b,.t-next b{display:block;font-family:var(--display);font-size:clamp(2rem,3.4vw,3rem);line-height:1}
+.t-team span,.t-next span{font-weight:600;color:var(--muted)}
+.faces{display:flex;margin-top:1rem;flex-wrap:wrap}
+.faces img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:3px solid var(--petal);margin-left:-12px}
+.faces img:first-child{margin-left:0}
+.t-next small{display:block;margin-top:.6rem;font-size:.9rem;color:var(--ink);font-weight:600;line-height:1.35}
+@media (max-width:1000px){.t-hero,.t-3d{grid-column:span 12}.t-hero{min-height:auto}.t-team,.t-next{grid-column:span 6}}
+@media (max-width:560px){.t-team,.t-next{grid-column:span 12}}
+
+section.s{padding:clamp(70px,9vw,120px) 0 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2rem;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(2rem,4.6vw,3.6rem);max-width:16ch}
+.sec-head p{color:var(--muted);max-width:40ch;font-size:1.05rem}
+
+/* motto */
+.motto{background:var(--navy);color:#fff;border-radius:var(--r);padding:clamp(40px,7vw,90px) clamp(24px,5vw,70px);display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,70px);align-items:center;position:relative;overflow:hidden}
+.motto h2{font-size:clamp(2rem,5.4vw,4.6rem)}
+.motto p{color:#C7D4E2;margin-top:1.2rem;max-width:50ch}
+.motto svg.cross{width:clamp(70px,10vw,130px);height:auto}
+.cross path{stroke:var(--petal);stroke-width:10;stroke-linecap:round;fill:none}
+@media (max-width:700px){.motto{grid-template-columns:1fr}}
+
+/* echipa: rând orizontal care se derulează la scroll */
+.team-pin{overflow:hidden}
+.team-track{display:flex;gap:16px;width:max-content;padding:4px 0 10px;will-change:transform}
+.dcard{width:clamp(250px,24vw,320px);flex:none;border-radius:var(--r);overflow:hidden;background:#fff;display:grid;grid-template-rows:auto 1fr;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.dcard:nth-child(3n+1) .ph{background:var(--sky)}.dcard:nth-child(3n+2) .ph{background:var(--petal)}.dcard:nth-child(3n) .ph{background:#D6E3D9}
+.dcard .ph{aspect-ratio:4/4.4;overflow:hidden}
+.dcard img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.dcard:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 30px 60px -30px rgba(16,42,67,.5)}
+.dcard:hover img{transform:scale(1.06)}
+.dcard .in{padding:1.1rem 1.2rem 1.3rem;display:grid;gap:.4rem;align-content:start}
+.dcard .role{font-size:.82rem;font-weight:700;color:var(--blue)}
+.dcard h3{font-size:1.1rem}
+.dcard p{font-size:.88rem;color:var(--muted)}
+.dcard .btn{justify-self:start;margin-top:.4rem}
+.team-progress{height:4px;background:#E2DAD3;border-radius:4px;margin-top:18px;overflow:hidden}
+.team-progress i{display:block;height:100%;width:0;background:var(--navy)}
+@media (max-width:900px){.team-pin{overflow-x:auto;scroll-snap-type:x mandatory}.dcard{scroll-snap-align:start}.team-progress{display:none}}
+
+/* specialități: benzi care curg */
+.marquee{display:grid;gap:12px;overflow:hidden;padding:6px 0}
+.row{display:flex;gap:12px;width:max-content;animation:slide 38s linear infinite}
+.row.rev{animation-direction:reverse;animation-duration:44s}
+.marquee:hover .row{animation-play-state:paused}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.chipb{display:inline-flex;align-items:center;gap:.7rem;border:0;border-radius:999px;padding:.9rem 1.4rem;font-family:var(--display);font-weight:500;font-size:clamp(1rem,1.8vw,1.35rem);cursor:pointer;color:var(--navy);background:#fff;transition:background .2s,color .2s}
+.chipb:hover{background:var(--navy);color:#fff}
+.chipb img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.row:nth-child(2) .chipb{background:var(--petal)}.row:nth-child(2) .chipb:hover{background:var(--navy)}
+
+/* pași */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.how li{list-style:none;border-radius:var(--r);padding:1.6rem;display:grid;gap:.5rem;counter-increment:s}
+.how{counter-reset:s;padding:0;margin:0}
+.how li::before{content:counter(s);font-family:var(--display);font-weight:700;font-size:2.4rem;line-height:1}
+.how li:nth-child(1){background:#fff}.how li:nth-child(2){background:var(--sky)}.how li:nth-child(3){background:var(--petal)}
+.how b{font-size:1.1rem}.how p{color:#3D4B5C}
+@media (max-width:800px){.how{grid-template-columns:1fr}}
+
+.contact{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+.contact>div{border-radius:var(--r);padding:1.6rem;background:#fff}
+.contact>div:first-child{background:var(--navy);color:#fff}
+.contact h3{font-size:1.2rem;margin-bottom:.5rem}
+.contact p{color:inherit;opacity:.85}
+@media (max-width:800px){.contact{grid-template-columns:1fr}}
+footer{padding:3rem 0 2rem;color:var(--muted);font-size:.9rem}
+footer .row2{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.row{animation:none}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="logo" viewBox="0 0 64 56">
-    <g>
-      <path d="M32 6c9 6 11 20 0 30C21 26 23 12 32 6z" fill="#C8B4A6" opacity=".9"/>
-      <path d="M8 26c10-5 23 0 26 14C20 44 10 37 8 26z" fill="#A98E80" opacity=".85"/>
-      <path d="M56 26c-10-5-23 0-26 14 14 4 24-3 26-14z" fill="#D9C2A8" opacity=".85"/>
-    </g>
-  </symbol>
-</svg>
-<div id="reception">
-  <div class="rx-top"><div class="wrap nav">
-    <a class="brand" href="receptie.html"><svg aria-hidden="true"><use href="#logo"/></svg><b style="color:var(--gold-soft)">PIUARFIL<small>PANOU</small></b></a>
-    <div style="display:flex;gap:1rem;align-items:center"><span id="who" style="color:#c3cfdc;font-size:.9rem"></span><button class="btn btn-ghost btn-sm" id="logout" hidden style="color:#fff;border-color:#5a6f86">Ieșire</button></div>
-  </div></div>
-  <main class="wrap" id="rxBody"><p class="muted" style="margin-top:2rem">Se încarcă…</p></main>
-</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 64 56"><path d="M32 6c9 6 11 20 0 30C21 26 23 12 32 6z" fill="#C8B4A6"/><path d="M8 26c10-5 23 0 26 14C20 44 10 37 8 26z" fill="#A98E80"/><path d="M56 26c-10-5-23 0-26 14 14 4 24-3 26-14z" fill="#D9C2A8"/></symbol></svg>
+
+<header class="top"><div class="wrap"><div class="nav">
+  <a class="brand" href="#acasa" aria-label="Piuarfil"><svg aria-hidden="true"><use href="#logo"/></svg><b>Piuarfil</b></a>
+  <ul><li><a href="#echipa">Medici</a></li><li><a href="#specialitati">Specialități</a></li><li><a href="#contact">Contact</a></li></ul>
+  <a class="btn btn-gold btn-sm" href="#programare">Programează-te</a>
+</div></div></header>
+
+<main id="acasa" class="wrap">
+  <div class="bento">
+    <div class="tile t-hero">
+      <span class="tag"><i></i>Programări online deschise</span>
+      <div>
+        <h1>Medicii familiei tale, la un click de Dumbrăveni.</h1>
+        <p>Clinică de familie cu nouă medici și șapte specialități. Alegi medicul și ora, recepția te confirmă pe WhatsApp.</p>
+        <div class="cta"><a class="btn btn-light" href="#programare">Programează-te online</a><a class="btn" style="color:#fff;border:2px solid rgba(255,255,255,.35)" href="#echipa">Vezi medicii</a></div>
+      </div>
+    </div>
+    <div class="tile t-3d" id="t3d"><canvas id="objs" aria-hidden="true"></canvas><span class="cap">Mișcă mouse-ul</span></div>
+    <div class="tile t-team"><b id="nDocs">9</b><span>medici, o singură familie</span><div class="faces" id="faces"></div></div>
+    <div class="tile t-next"><span>Prima oră liberă</span><small id="nextSlot">Se caută…</small></div>
+  </div>
+
+  <section class="s" id="motto-s">
+    <div class="motto">
+      <svg class="cross" viewBox="0 0 100 140" aria-hidden="true"><path id="crossPath" d="M50 10v120M18 44h64"/></svg>
+      <div><h2>Dumnezeu în casa noastră.</h2><p>Piuarfil e o clinică de familie. Te primim ca pe cineva de-al casei, nu ca pe un număr pe o listă.</p></div>
+    </div>
+  </section>
+
+  <section class="s" id="echipa">
+    <div class="sec-head"><h2>Echipa Piuarfil</h2><p>Derulează ca să-i cunoști pe toți. Te programezi direct de pe cartonaș.</p></div>
+    <div class="team-pin" id="teamPin"><div class="team-track" id="track"></div></div>
+    <div class="team-progress"><i id="tprog"></i></div>
+  </section>
+
+  <section class="s" id="specialitati">
+    <div class="sec-head"><h2>Cu ce te putem ajuta</h2><p>Alege o specialitate și sari direct la programare.</p></div>
+    <div class="marquee" id="marquee"></div>
+  </section>
+
+  <section class="s">
+    <div class="sec-head"><h2>Trei pași</h2></div>
+    <ol class="how">
+      <li><b>Alegi medicul și ora</b><p>Doar orele libere, pe următoarele trei săptămâni.</p></li>
+      <li><b>Recepția te confirmă</b><p>Primești pe WhatsApp linkul tău personal.</p></li>
+      <li><b>Vii la consultație</b><p>Dacă nu mai poți, anulezi din link cu minimum 48 de ore înainte.</p></li>
+    </ol>
+  </section>
+
+  <section class="s" id="programare">
+    <div class="sec-head"><h2>Programează-te</h2><p>Durează în jur de două minute.</p></div>
+    <div class="booking"><aside class="steps" id="stepList"></aside><div class="pane" id="pane" aria-live="polite"></div></div>
+  </section>
+
+  <section class="s" id="contact">
+    <div class="contact">
+      <div><h3>Te așteptăm la Piuarfil</h3><p>Dumbrăveni, jud. Suceava · adresa exactă de completat<br>Luni–vineri 09:00–16:00 · Sâmbătă 09:00–12:00</p></div>
+      <div><h3>Recepție</h3><p><b class="phone"></b><br>Urgențe: 112</p></div>
+      <div><h3>Instagram</h3><p><a href="https://www.instagram.com/piuarfil/" target="_blank" rel="noopener">@piuarfil</a></p></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap row2"><span>© 2026 Piuarfil Clinică Medicală · <a href="#" data-privacy>Confidențialitate</a></span><a href="receptie.html">Acces personal</a></div></footer>
+
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="card" id="modalCard"></div></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="common.js"></script>
 <script src="mock-api.js"></script>
-<script src="receptie.js"></script>
+<script src="booking.js"></script>
+<script src="m3.js"></script>
 </body>
 </html>
