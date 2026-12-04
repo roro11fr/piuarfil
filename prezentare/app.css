@@ -51,6 +51,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
 .link{font-family:var(--display);font-weight:600;font-size:.95rem;color:var(--navy);text-decoration:none;border-bottom:1.5px solid var(--sky);padding-bottom:2px;transition:border-color .2s}
 .link:hover{border-color:var(--blue)}
+.hero a.link[href^="tel:"]{display:inline-block;padding:12px 2px 6px}
 
 /* ---------- header ---------- */
 header.top{position:sticky;top:0;z-index:30;background:rgba(237,242,247,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
