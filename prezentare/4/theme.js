@@ -3,7 +3,8 @@
   const preference=matchMedia('(prefers-color-scheme: dark)');
   const key='piuarfil-theme';
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const duration=4300;
+  const touch=matchMedia('(pointer: coarse)').matches;
+  const duration=touch?2800:4300;
   let tracks=[];
   // The sky runs on the browser timeline. The renderer samples that very same clock.
   window.clinicTwilight={
@@ -18,7 +19,7 @@
     const track=(selector,frames)=>sky.querySelector(selector).animate(frames,{duration,fill:'both'});
     tracks=[
       track('.sky-sunset',[{opacity:0},{opacity:1,offset:.46},{opacity:1}]),
-      track('.sky-night',[{opacity:0},{opacity:0,offset:.48},{opacity:.27,offset:.66},{opacity:1}]),
+      track('.sky-night',[{opacity:0},{opacity:0,offset:touch ? .18 : .48},{opacity:.27,offset:touch ? .5 : .66},{opacity:1}]),
       track('.sun-path',[
         {transform:'translate(0,0)',easing:'ease-in-out'},
         {transform:'translate(5%,103%)',offset:.77},{transform:'translate(5%,115%)'}
@@ -56,7 +57,7 @@
     }
   }
   apply(saved());
-  document.addEventListener('DOMContentLoaded',()=>{
+  function connectControl(){
     prepareSky();
     const control=document.querySelector('.lighting');apply(saved());
     control.addEventListener('click',e=>{
@@ -65,7 +66,10 @@
       try{localStorage.setItem(key,theme)}catch{}
       apply(theme);
     });
-  });
+  }
+  // The parser exposes the controls before the deferred 3D scripts initialize.
+  if(document.readyState==='loading')document.addEventListener('readystatechange',connectControl,{once:true});
+  else connectControl();
   function settleSky(){
     setSky(false);
     document.dispatchEvent(new CustomEvent('clinic-theme',{detail:root.dataset.theme}));

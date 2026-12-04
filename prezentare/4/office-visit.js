@@ -419,8 +419,7 @@ function createOfficeVisit(T, renderer, exterior, host, markers) {
     landing.visible=false;
     host.insertBefore(canvas,markers);canvas.style.removeProperty('transform');
     renderer.autoClear=true;
-    renderer.setPixelRatio(sequence.pixelRatio);
-    renderer.setSize(host.clientWidth,host.clientHeight,false);
+    renderer.setDrawingBufferSize(host.clientWidth,host.clientHeight,sequence.pixelRatio);
     sequence.overlay.remove();sequence=null;
   }
   function finish(immediate=false) {
@@ -521,8 +520,7 @@ function createOfficeVisit(T, renderer, exterior, host, markers) {
         v.position.copy(walkPlan.nearest(v.position));
         if(v.walk)walkTo(v,v.walk.points[v.walk.points.length-1]);
       }
-      renderer.setPixelRatio(Math.min(v.pixelRatio,1.5,Math.sqrt(1500000/(W*H))));
-      renderer.setSize(W,H,false);
+      renderer.setDrawingBufferSize(W,H,Math.min(v.pixelRatio,1.5,Math.sqrt(1500000/(W*H))));
     }
     if(inspection.active){
       if(inspection.draw(now)&&!document.hidden)idleTimer=setTimeout(wake,40);
@@ -802,5 +800,11 @@ function createOfficeVisit(T, renderer, exterior, host, markers) {
     reduced.addEventListener('change',wake);
     mountGallery(v);captionPortrait(v);drawFlight(performance.now());
   }
-  return {start,cancel:reset,finish,get active(){return !!sequence}};
+  function prepare(){
+    if(built)return;
+    buildRoom();
+    frames.push(createFrame(0));
+    renderer.compile(room,camera);
+  }
+  return {start,cancel:reset,finish,prepare,get active(){return !!sequence}};
 }

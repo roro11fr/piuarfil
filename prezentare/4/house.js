@@ -10,6 +10,7 @@
   canvas.tabIndex = 0;
   canvas.setAttribute('role','img');
   canvas.setAttribute('aria-label','Machetă ilustrativă. Rotește prin tragere sau cu tastele săgeată stânga și dreapta. Tasta Home revine la vederea inițială.');
+  renderer.debug.checkShaderErrors=false;
   renderer.setClearColor(0,0);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1,1.8));
   renderer.outputEncoding = T.sRGBEncoding;
@@ -191,8 +192,9 @@
     }
   }
   for(let i=0;i<17;i++)box(.103+i*.036,.371,-.764,.009,.126,.008,oak);
-  const lobbyLight=new T.PointLight(0xffe6bf,.85,1.58,2);
-  lobbyLight.position.set(.13,1.28,-.48);lobbyLight.layers.set(1);world.add(lobbyLight);
+  const lobbyLight=new T.PointLight(0xffe6bf,0,1.58,2);
+  // Keep the same shader when crossing the glass. The lamp gains intensity inside.
+  lobbyLight.position.set(.13,1.28,-.48);lobbyLight.layers.enable(1);world.add(lobbyLight);
   for(const light of [ambient,key,rim])light.layers.enable(1);
   box(.22,1.37,-1.13,1.05,.012,.025,lantern);
   box(.22,1.388,-.29,.57,.012,.021,lantern);
@@ -334,7 +336,8 @@
   const raycaster=new T.Raycaster(),screen=new T.Vector2(),point=new T.Vector3(),forward=new T.Vector3();
   const surfaceRay=new T.Ray(),plane=new T.Plane();
   const visit=createOfficeVisit(T,renderer,world,host,markerLayer);
-  const reception=createReception(T,renderer,world,host,markerLayer,offices,reduced,{
+  const reception=createReception(T,renderer,world,host,markerLayer,offices,reduced,lobbyLight,{
+    prepareRoom:visit.prepare,
     exit(){selectView(0);size();tourBar.querySelector('[data-view="1"]').focus({preventScroll:true})},
     enter(office,origin=true){choose(office,origin)}
   });
@@ -354,7 +357,7 @@
     if(!office||visit.active)return;
     enteringReception=false;clearSelection();chosen=office;
     office.marker.classList.add('chosen');announcement.textContent=office.name;
-    renderNow();
+    if(!fromReception)renderNow();
     const arrive=doctor=>document.dispatchEvent(new CustomEvent('room-enter',{detail:{specialty:office.name,doctor}}));
     visit.start(office,camera,new T.Vector3(focusX,look,focusZ),arrive,back=>{
       clearSelection();size();

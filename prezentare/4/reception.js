@@ -1,5 +1,5 @@
 // The same canvas travels from the architectural model into its recessed lobby.
-function createReception(T,renderer,world,host,markers,offices,reduced,actions){
+function createReception(T,renderer,world,host,markers,offices,reduced,lobbyLight,actions){
   const dialog=document.querySelector('.reception'),directory=dialog.querySelector('.wall-directory');
   const choices=directory.querySelector('.wall-specialties');
   const hall=createClinicCorridor(T,world,offices);
@@ -46,7 +46,7 @@ function createReception(T,renderer,world,host,markers,offices,reduced,actions){
     const ratio=Math.min(s.ratio,moving?1.12:1.5,Math.sqrt((moving?390000:1500000)/(w*h)));
     if(w!==s.w||h!==s.h||ratio!==s.drawRatio){
       s.w=w;s.h=h;s.drawRatio=ratio;
-      renderer.setPixelRatio(ratio);renderer.setSize(w,h,false);
+      renderer.setDrawingBufferSize(w,h,ratio);
     }
     const grow=ease(Math.min(1,t/.55)),travel=ease(t);
     const width=T.MathUtils.lerp(s.rect.width,w,grow),height=T.MathUtils.lerp(s.rect.height,h,grow);
@@ -84,12 +84,20 @@ function createReception(T,renderer,world,host,markers,offices,reduced,actions){
       eye.projectionMatrixInverse.copy(eye.projectionMatrix).invert();
     }
     // Beyond the glass only the lobby is visible. Skip the garden and the other wings.
-    eye.layers.set(eye.position.z< -1.16?2:eye.position.z<.24?1:0);
+    const layer=eye.position.z< -1.16?2:eye.position.z<.24?1:0;
+    eye.layers.set(layer);
+    lobbyLight.intensity=layer===1 ? .85 : 0;
     renderer.render(world,eye);
     if(turn===1&&!s.destination&&!s.toAisle&&!walker.active){
       hall.alignControls(directory,eye,w,h);
       if(!s.arrived){
-        s.arrived=true;directory.hidden=false;dialog.classList.add('at-desk');
+        s.arrived=true;
+        const prepare=()=>{
+          if(state===s&&!s.destination&&!s.toAisle&&!walker.active&&!document.hidden)actions.prepareRoom();
+        };
+        if(window.requestIdleCallback)window.requestIdleCallback(prepare);
+        else setTimeout(prepare,120);
+        directory.hidden=false;dialog.classList.add('at-desk');
         if(lastChoice){lastChoice.scrollIntoView({block:'nearest'});lastChoice.focus({preventScroll:true})}
       }
     }
@@ -119,7 +127,8 @@ function createReception(T,renderer,world,host,markers,offices,reduced,actions){
     window.removeEventListener('resize',wake);document.removeEventListener('visibilitychange',visibility);reduced.removeEventListener('change',wake);
     host.insertBefore(canvas,markers);canvas.style.removeProperty('transform');
     canvas.tabIndex=state.tab;canvas.removeAttribute('aria-hidden');
-    renderer.setPixelRatio(state.ratio);renderer.setSize(host.clientWidth,host.clientHeight,false);
+    renderer.setDrawingBufferSize(host.clientWidth,host.clientHeight,state.ratio);
+    lobbyLight.intensity=0;
     state=null;dialog.close();dialog.classList.remove('at-desk','departing');
     dialog.style.removeProperty('--passage');directory.hidden=true;hall.reset();
   }
