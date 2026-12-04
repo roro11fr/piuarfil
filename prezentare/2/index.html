@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Piuarfil · Casa luminată</title>
-<meta name="description" content="Piuarfil, clinică medicală de familie în Dumbrăveni. Programează-te online.">
+<meta name="description" content="Piuarfil, clinică medicală de familie în Dumbrăveni. Programări la 0752 192 733.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -127,6 +127,8 @@ section.s{padding:clamp(80px,12vw,160px) 0;position:relative}
 @media (max-width:800px){.steps3{grid-template-columns:1fr}}
 
 /* programare: fereastra mare */
+.book-cta2{display:flex;flex-wrap:wrap;gap:14px;padding:8px 0 0}
+[hidden]{display:none!important}
 #programare{background:radial-gradient(70% 60% at 50% 0%,rgba(244,184,96,.12),transparent 70%)}
 
 /* contact + footer */
@@ -158,8 +160,8 @@ footer a{color:var(--candle)}
       <div class="hero-copy"><div class="wrap">
         <p class="kick">Clinică medicală de familie · Dumbrăveni</p>
         <h1>Aici e <i>ca acasă.</i></h1>
-        <p class="lead">Nouă medici care te primesc ca pe cineva de-al casei. Alegi medicul și ora online, iar recepția te sună să confirme.</p>
-        <div class="cta"><a class="btn btn-gold" href="#programare">Programează-te online</a><a class="btn btn-ghost" href="#echipa">Cunoaște medicii</a></div>
+        <p class="lead">Nouă medici care te primesc ca pe cineva de-al casei. Alegi medicul, iar recepția îți găsește ora potrivită.</p>
+        <div class="cta"><a class="btn btn-gold" href="#programare">Programează-te</a><a class="btn btn-ghost" href="#echipa">Cunoaște medicii</a></div>
       </div></div>
       <div class="scroll-hint" aria-hidden="true">Derulează</div>
     </div>
@@ -189,19 +191,22 @@ footer a{color:var(--candle)}
 
   <section class="s" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head"><h2>Cum te programezi</h2></div>
+      <div class="sec-head"><h2>Cum ajungi la noi</h2></div>
       <ol class="steps3">
-        <li><b>Alegi medicul și ora</b><p>Vezi doar orele libere, pe următoarele trei săptămâni.</p></li>
-        <li><b>Recepția te confirmă</b><p>Primești mesaj pe WhatsApp cu linkul tău personal.</p></li>
-        <li><b>Vii la consultație</b><p>Dacă nu mai poți, anulezi din link cu cel puțin 48 de ore înainte.</p></li>
+        <li><b>Alegi medicul</b><p>Mai sus găsești fiecare medic, cu specialitatea lui.</p></li>
+        <li><b>Te programezi</b><p>Suni la recepție și îți găsim ora potrivită.</p></li>
+        <li><b>Vii la consultație</b><p>Dacă nu mai poți ajunge, anunță-ne din timp, ca ora să o primească altcineva.</p></li>
       </ol>
     </div>
   </section>
 
   <section class="s" id="programare">
     <div class="wrap">
-      <div class="sec-head"><h2>Programează-te</h2><p>Durează în jur de două minute.</p></div>
-      <div class="booking"><aside class="steps" id="stepList"></aside><div class="pane" id="pane" aria-live="polite"></div></div>
+      <div class="sec-head"><h2>Programează-te</h2><p>Recepția îți găsește ora potrivită la medicul dorit.</p></div>
+      <div class="book-cta2">
+        <a class="btn btn-gold phone-link" href="tel:+40752192733">Sună la recepție: <span class="phone">0752 192 733</span></a>
+        <a class="btn btn-ghost" id="bookOnline" href="#" hidden target="_blank" rel="noopener">Programare online</a>
+      </div>
     </div>
   </section>
 
@@ -216,7 +221,7 @@ footer a{color:var(--candle)}
     </div>
   </section>
 </main>
-<footer><div class="wrap row"><span>© 2026 Piuarfil Clinică Medicală · <a href="#" data-privacy>Confidențialitate</a></span><span><a href="receptie.html">Acces personal</a></span></div></footer>
+<footer><div class="wrap row"><span>© 2026 Piuarfil Clinică Medicală · <a href="#" data-privacy>Confidențialitate</a></span><span>Din aceeași familie: PiuMedline, stomatologie în Ipotești și Rădăuți.</span></div></footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="card" id="modalCard"></div></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -224,8 +229,8 @@ footer a{color:var(--candle)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="common.js"></script>
-<script src="mock-api.js"></script>
-<script src="booking.js"></script>
+<script src="/data.js"></script>
+<script src="present.js"></script>
 <script src="m2.js"></script>
 </body>
 </html>

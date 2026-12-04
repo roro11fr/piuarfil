@@ -105,7 +105,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-privacy]")
 function initModel(){
   $("#windows").innerHTML=DOCS.map(d=>`<button class="win" data-doc="${d.id}" aria-label="Programează-te la ${esc(d.name)}">
     <span class="frame"><img src="${d.photo}" alt="" loading="lazy"></span>
-    <b>${esc(d.name)}</b><small>${esc(d.role)}<br>Consultă ${daysText(d)}</small>
+    <b>${esc(d.name)}</b><small>${esc(d.role)}${d.days&&d.days.length?"<br>Consultă "+daysText(d):""}</small>
     <span class="btn btn-gold btn-sm go">Programează-te</span></button>`).join("");
   $("#windows").addEventListener("click",e=>{const w=e.target.closest("[data-doc]");if(w){const d=docById(w.dataset.doc);goBook(d.specs[0],d.id)}});
   const wins=[...document.querySelectorAll(".win")];
