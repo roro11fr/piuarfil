@@ -39,6 +39,21 @@
     b.onclick=()=>present(row,matches.indexOf(row)>=matches.indexOf(selected)?1:-1);
     thumbs.set(row,b);strip.append(b);
   }
+  const sources=document.querySelector('.team-sources');
+  const sourceList=sources.querySelector('ul');
+  for(const row of list){
+    const {name,source,sourceLabel,credit,creditUrl}=row.dataset;
+    const item=document.createElement('li');
+    item.append(element('strong','Dr. '+name));
+    for(const [label,url] of [[sourceLabel,source],['Foto · '+credit,creditUrl]]){
+      if(!url)continue;
+      const link=element('a',label);link.href=url;link.target='_blank';link.rel='noopener noreferrer';
+      item.append(link);
+    }
+    sourceList.append(item);
+  }
+  sources.hidden=false;
+
   function motion(node,frames,options){
     if(reduced.matches||!node.animate)return;
     node.getAnimations().forEach(a=>a.cancel());
@@ -48,7 +63,7 @@
     if(!row)return;
     const previous=selected,old=print.firstElementChild;
     selected=row;
-    const {name,photo,specialties,bio,source,sourceLabel,credit,creditUrl}=row.dataset, spec=specialties.split('|'), parts=name.split(' ');
+    const {name,photo,specialties,bio}=row.dataset, spec=specialties.split('|'), parts=name.split(' ');
     const surname=parts.pop(), first=parts.join(' ');
     const face=photo?new Image():element('div',first[0]+surname[0],'print-monogram');
     if(photo){face.alt='';face.src=photo}
@@ -61,14 +76,7 @@
     }else print.replaceChildren(face);
     const content=section.querySelector('.story-copy'),heading=element('h3','Dr. '+first+' ');
     heading.append(element('em',surname));
-    const references=element('div','','profile-references');
-    function sourceLink(label,href){
-      const link=element('a',label);link.href=href;link.target='_blank';link.rel='noopener noreferrer';
-      references.append(link);
-    }
-    sourceLink(sourceLabel,source);
-    if(creditUrl)sourceLink('Foto · '+credit,creditUrl);
-    content.replaceChildren(element('p',spec.join(' · '),'discipline'),heading,element('p',bio,'context'),references);
+    content.replaceChildren(element('p',spec.join(' · '),'discipline'),heading,element('p',bio,'context'));
     section.querySelector('.profile-call').setAttribute('aria-label','Sună la recepție pentru o programare la Dr. '+name);
     section.querySelector('.folio').textContent=(matches.indexOf(row)+1)+' / '+matches.length;
     section.querySelectorAll('.gallery-controls button').forEach(button=>button.disabled=matches.length<=1);

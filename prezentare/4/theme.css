@@ -110,3 +110,11 @@ footer .eyebrow,footer .brand>.icon,footer h2 em,.contact-grid h3{color:var(--ac
   .model .lighting button:active{transform:scale(.97)}
   .model .lighting:before{pointer-events:none}
 }
+
+.team-sources{margin:2rem 0 1rem;border-top:1px solid var(--edge);color:var(--text)}
+.team-sources summary,.footnote .privacy-link{min-height:44px;padding:.7rem 0;color:var(--text);font:500 14px/1.5 DM,sans-serif}
+.team-sources summary{cursor:pointer}
+.team-sources ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem;list-style:none;padding:0}
+.team-sources li{display:grid;align-content:start;gap:.2rem;font-size:14px}
+.team-sources a,.footnote .privacy-link{text-decoration:underline;text-underline-offset:.2em}
+.footnote{flex-wrap:wrap}
